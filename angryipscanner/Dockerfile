@@ -3,35 +3,34 @@ FROM $BUILD_FROM
 
 # Set the Angry IP Scanner version as a variable
 # renovate: datasource=github-releases depName=angryip/ipscan versioning=semver
-ARG IP_SCAN_VERSION=3.8.2
+ARG IP_SCAN_VERSION=3.9.3
 
 # Set shell
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 # Install Angry IP Scanner dependencies
-RUN \
-    set -x \
+RUN set -x \
     && apt-get update \
     && apt-get install -y --no-install-recommends \
         iproute2 \
         iputils-ping \
         nginx \
         novnc \
+        openbox \
         sqlite3 \
         tigervnc-common \
         tigervnc-standalone-server \
         wget \
-        wmii \
         xfonts-base \
         xfonts-scalable \
-        openjdk-11-jre \
+        openjdk-17-jre \
         libswt-cairo-gtk-4-jni \
         libswt-gtk-4-java \
     && rm -rf /var/lib/apt/lists/*
 
 # Download and install Angry IP Scanner
-RUN wget https://github.com/angryip/ipscan/releases/download/${IP_SCAN_VERSION}/ipscan_${IP_SCAN_VERSION}_all.deb && \
-        dpkg -i ipscan_${IP_SCAN_VERSION}_all.deb
+RUN wget https://github.com/angryip/ipscan/releases/download/${IP_SCAN_VERSION}/ipscan_${IP_SCAN_VERSION}_all.deb \
+    && dpkg -i ipscan_${IP_SCAN_VERSION}_all.deb
 
 COPY rootfs /
 
